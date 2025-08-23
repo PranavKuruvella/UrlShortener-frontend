@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import axios from 'axios'
+import { createShortUrl } from '../api/shortUrl.api'
 
 const UrlForm = () => {
 
@@ -9,8 +9,8 @@ const UrlForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    const {data} = await axios.post('http://localhost:3000/api/create', { url: Url }) //cors ki chepthunam eekadaiki po ani
-    setshortUrl(data)
+    const shorturl = await createShortUrl(URL)
+    setshortUrl(shorturl)
   }
 
   const handleCopy = async()=>{
