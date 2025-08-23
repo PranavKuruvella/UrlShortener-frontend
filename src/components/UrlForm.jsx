@@ -4,12 +4,23 @@ import axios from 'axios'
 const UrlForm = () => {
 
   const [Url, setUrl] = useState("")
+  const [shortUrl, setshortUrl] = useState("")
+  const [copied, setCopied] = useState(false)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    const data = await axios.post('http://localhost:3000/api/create', { url: Url }) //cors ki chepthunam eekadaiki po ani
+    const {data} = await axios.post('http://localhost:3000/api/create', { url: Url }) //cors ki chepthunam eekadaiki po ani
+    setshortUrl(data)
   }
 
+  const handleCopy = async()=>{
+    navigator.clipboard.writeText(shortUrl)
+    setCopied(true)
+
+    setTimeout(()=>{
+      setCopied(false)
+    },2000)
+  }
   return (
     <div>
       <div>
@@ -39,7 +50,7 @@ const UrlForm = () => {
         </div>
       )} */}
 
-      {/* {isAuthenticated && (
+        {/* {isAuthenticated && (
           <div className="mt-4">
             <label htmlFor="customSlug" className="block text-sm font-medium text-gray-700 mb-1">
               Custom URL (optional)
@@ -53,7 +64,8 @@ const UrlForm = () => {
               className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
-        )}
+        )} */}
+
         {shortUrl && (
           <div className="mt-6">
             <h2 className="text-lg font-semibold mb-2">Your shortened URL:</h2>
@@ -76,7 +88,7 @@ const UrlForm = () => {
               </button>
             </div>
           </div>
-        )} */}
+        )} 
     </div>
   )
 }
