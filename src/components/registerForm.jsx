@@ -1,26 +1,34 @@
 import React, { useState } from 'react';
 import { registerUser } from '../api/user.api';
-const RegisterForm = ({state}) => {
+import { useNavigate } from '@tanstack/react-router';
+import { useDispatch, useSelector } from 'react-redux'
+
+
+const RegisterForm = ({ state }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const navigate = useNavigate()
+  const dispatch = useDispatch()
 
   const handleSubmit = async (e) => {
-    e.preventDefault();    
-    
+    e.preventDefault();
+
     if (password.length < 6) {
       setError('Password must be at least 6 characters long');
       return;
     }
-    
+
     setLoading(true);
     setError('');
-    
+
     try {
       const data = await registerUser(name, email, password);
       setLoading(false);
+      dispatch(login(data.user))
+      navigate({ to: "/dashboard" })
 
     } catch (err) {
       setLoading(false);
@@ -32,13 +40,13 @@ const RegisterForm = ({state}) => {
     <div className="w-full max-w-md mx-auto">
       <div onSubmit={handleSubmit} className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
         <h2 className="text-2xl font-bold text-center mb-6">Create an Account</h2>
-        
+
         {error && (
           <div className="mb-4 p-3 bg-red-100 text-red-700 rounded-md">
             {error}
           </div>
         )}
-        
+
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="name">
             Full Name
@@ -53,7 +61,7 @@ const RegisterForm = ({state}) => {
             required
           />
         </div>
-        
+
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="email">
             Email
@@ -68,7 +76,7 @@ const RegisterForm = ({state}) => {
             required
           />
         </div>
-        
+
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="password">
             Password
@@ -84,8 +92,8 @@ const RegisterForm = ({state}) => {
             minLength={6}
           />
         </div>
-    
-        
+
+
         <div className="flex items-center justify-between">
           <button
             className={`bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
@@ -96,10 +104,10 @@ const RegisterForm = ({state}) => {
             {loading ? 'Creating...' : 'Create Account'}
           </button>
         </div>
-        
+
         <div className="text-center mt-4">
           <p className="cursor-pointer text-sm text-gray-600">
-            Already have an account? <span onClick={()=>state(true)} className="text-blue-500 hover:text-blue-700">Sign In</span>
+            Already have an account? <span onClick={() => state(true)} className="text-blue-500 hover:text-blue-700">Sign In</span>
           </p>
         </div>
       </div>
