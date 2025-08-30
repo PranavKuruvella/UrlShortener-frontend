@@ -9,7 +9,7 @@ const UrlForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    const shorturl = await createShortUrl(URL)
+    const shorturl = await createShortUrl(Url)
     setshortUrl(shorturl)
   }
 
