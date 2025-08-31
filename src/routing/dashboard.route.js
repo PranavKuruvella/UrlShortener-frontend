@@ -1,7 +1,7 @@
 import { createRoute } from '@tanstack/react-router'
 import { rootRoute } from './routeTree'
 import DashBoardPage from '../pages/DashBoardPage.jsx'
-import { checkAuth } from '../utils/healper.js'
+import { checkAuth } from '../utils/helper.js'
 
 export const dashBoardRoute = createRoute({
   getParentRoute: () => rootRoute,
