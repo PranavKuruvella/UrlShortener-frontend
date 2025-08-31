@@ -5,7 +5,7 @@ import { checkAuth } from '../utils/helper.js'
 
 export const dashBoardRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/dashBoard',
+  path: '/dashboard',
   component: DashBoardPage,
   beforeLoad : checkAuth
 })

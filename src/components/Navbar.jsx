@@ -11,44 +11,61 @@ const Navbar = () => {
 
   const handleLogout = async () => {
     try {
-      await logoutUser(); // Call backend logout API
-      dispatch(logout()); // Clear Redux state
-      navigate({ to: '/' }); // Redirect to home page
+      await logoutUser();
+      dispatch(logout());
+      navigate({ to: '/' });
     } catch (error) {
       console.error('Logout failed:', error);
-      // Still clear local state even if backend call fails
       dispatch(logout());
-      navigate({ to: '/' }); // Redirect to home page even if logout fails
+      navigate({ to: '/' });
     }
   };
 
   return (
-    <nav className="bg-white border border-b-black">
-      <div className=" mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          {/* Left side - App Name */}
-          <div className="flex items-center">
-            <Link to="/" className="text-xl font-bold text-gray-800">
-              URL Shortener
+    <nav className="sticky top-0 bg-white border-b border-gray-200 z-50">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-14 sm:h-16">
+          {/* Left - App Name and Dashboard */}
+          <div className="flex items-center space-x-3 sm:space-x-4 md:space-x-6">
+            <Link
+              to="/"
+              className="text-sm sm:text-base md:text-lg lg:text-xl font-bold text-gray-800 hover:text-blue-500 transition"
+            >
+              <span className="hidden sm:inline">URL Shortener</span>
+              <span className="sm:hidden">URL Short</span>
             </Link>
+
+            {isAuthenticated && (
+              <Link
+                to="/dashboard"
+                className="text-xs sm:text-sm md:text-base text-gray-700 hover:text-blue-500 font-medium transition"
+              >
+                Dashboard
+              </Link>
+            )}
           </div>
-          
-          {/* Right side - Auth buttons */}
-          <div className="flex items-center">
+
+          {/* Right - Auth Buttons */}
+          <div className="flex items-center space-x-2 sm:space-x-3 md:space-x-4">
             {isAuthenticated ? (
-              <div className="flex items-center space-x-4">
-                <span className="text-gray-700">Welcome, {user?.name || 'User'}</span>
+              <>
+                <span className="hidden sm:inline text-gray-700 font-medium text-xs sm:text-sm">
+                  Welcome, {user?.name || 'User'}
+                </span>
+                <span className="sm:hidden text-gray-700 font-medium text-xs">
+                  {user?.name?.split(' ')[0] || 'User'}
+                </span>
                 <button
                   onClick={handleLogout}
-                  className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md text-sm font-medium"
+                  className="bg-red-500 hover:bg-red-600 text-white px-2 sm:px-3 md:px-4 py-1 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition"
                 >
                   Logout
                 </button>
-              </div>
+              </>
             ) : (
               <Link
                 to="/auth"
-                className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium"
+                className="bg-blue-500 hover:bg-blue-600 text-white px-2 sm:px-3 md:px-4 py-1 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition"
               >
                 Login
               </Link>
