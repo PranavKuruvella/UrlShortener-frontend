@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { registerUser } from '../api/user.api';
 import { useNavigate } from '@tanstack/react-router';
 import { useDispatch, useSelector } from 'react-redux'
-
+import { login } from "../store/slice/authSlice";
 
 const RegisterForm = ({ state }) => {
   const [name, setName] = useState('');

@@ -17,3 +17,7 @@ export const getCurrUser = async()=>{
   const {data} = await axiosInstance.get("/api/auth/me")
   return data
 }
+export const getAllUserUrls = async ()=>{
+  const {data} = await axiosInstance.get("/api/user/urls")
+  return data
+}
